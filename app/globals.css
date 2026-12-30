@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-papier: #faf6ec;
+  --color-parchemin: #f2ead8;
+  --color-ardoise: #27333f;
+  --color-brume: #5d6975;
+  --color-terracotta: #b8603c;
+  --color-sapin: #4a7560;
+  --color-glacier: #477f9c;
+  --color-miel: #d99a2b;
+  --font-titre: 'Comfortaa', system-ui, sans-serif;
+  --font-texte: 'Nunito', system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-texte);
+  background: var(--color-papier);
+  color: var(--color-ardoise);
+  font-size: 17px;
+}
+
+html.dys,
+html.dys h1,
+html.dys h2,
+html.dys h3 {
+  font-family: 'OpenDyslexic', var(--font-texte);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titre);
+}
+
+@utility carte {
+  @apply rounded-3xl border-2 border-ardoise/15 bg-white/70 p-5 shadow-[0_3px_0_rgb(39_51_63/0.08)];
+}
+
+@utility bouton {
+  @apply inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-ardoise bg-white px-5 py-2 text-lg font-bold text-ardoise transition active:translate-y-0.5 disabled:cursor-default disabled:opacity-40;
+}
+
+@utility bouton-principal {
+  @apply bouton border-sapin bg-sapin text-white;
+}
+
+@utility bouton-choisi {
+  background-color: var(--color-ardoise);
+  color: white;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-glacier);
+  outline-offset: 3px;
+}
+
+/* Trait continu qui se dessine, puis laisse place à la couleur. */
+.trace path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tracer 2.4s ease-in-out forwards;
+}
+
+@keyframes tracer {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
