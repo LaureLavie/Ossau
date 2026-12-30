@@ -32,7 +32,7 @@ export function CategoryScreen({ category }: { category: Category }) {
           </div>
           <DifficultyPicker />
           <ul className="space-y-3">
-            {ACTIVITIES.filter((a) => a.category === category).map((a) => (
+            {ACTIVITIES.filter((a) => a.category === category && (!a.grades || a.grades.includes(state.profile!.grade))).map((a) => (
               <li key={a.id}>
                 <button data-activity={a.id} className="carte flex w-full cursor-pointer items-center gap-4 text-left" onClick={() => setActivity(a)}>
                   <Mascot id={a.mascot} size={80} />

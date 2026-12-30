@@ -2,6 +2,7 @@ import type { Activity, Category, MascotId } from '@/lib/types';
 import { anglaisActivities } from './anglais';
 import { defisActivities } from './defis';
 import { francaisActivities } from './francais';
+import { lectureActivities } from './lecture';
 import { mathsActivities } from './maths';
 import { musiqueActivities } from './musique';
 import { sciencesActivities } from './sciences';
@@ -9,6 +10,7 @@ import { tempsActivities } from './temps';
 
 /** Pour ajouter un jeu : créer une Activity et l'ajouter à sa matière. */
 export const ACTIVITIES: Activity[] = [
+  ...lectureActivities,
   ...francaisActivities,
   ...anglaisActivities,
   ...mathsActivities,

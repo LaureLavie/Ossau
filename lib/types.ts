@@ -18,13 +18,13 @@ interface Base {
   hint: string;
   explanation: string;
   /** Texte lu à voix haute à la demande (écoute en anglais). */
-  say?: { text: string; lang: 'fr-FR' | 'en-GB' };
+  say?: { text: string; lang: 'fr-FR' | 'en-GB'; secret?: boolean };
 }
 
 export type Exercise =
   | (Base & { kind: 'choice'; choices: string[]; answer: string; passage?: string; visual?: Visual })
   | (Base & { kind: 'number'; answer: number; visual?: Visual })
-  | (Base & { kind: 'order'; items: string[]; answer: string[]; vertical?: boolean })
+  | (Base & { kind: 'order'; items: string[]; answer: string[]; vertical?: boolean; visual?: Visual })
   | (Base & { kind: 'hangman'; word: string })
   | (Base & { kind: 'sort'; bins: string[]; items: { label: string; bin: string }[] })
   | (Base & { kind: 'clock'; hour: number; minute: number; step: number })
@@ -47,6 +47,8 @@ export interface Activity {
   description: string;
   mascot: MascotId;
   rounds: number;
+  /** Classes concernées ; toutes si absent. */
+  grades?: Grade[];
   generate: (ctx: GenContext) => Exercise;
 }
 

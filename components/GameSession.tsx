@@ -79,7 +79,7 @@ export function GameSession({ activity, onExit }: { activity: Activity; onExit: 
   useEffect(() => {
     if (!round) return;
     const { exercise } = round;
-    if (settings.autoRead) speak(exercise.prompt);
+    if (settings.autoRead) speak(exercise.prompt, 'fr-FR', settings.sound ? exercise.say : undefined);
     else if (exercise.say && settings.sound) speak(exercise.say.text, exercise.say.lang);
   }, [round]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -181,7 +181,8 @@ export function GameSession({ activity, onExit }: { activity: Activity; onExit: 
             <Volume2 />
           </button>
         </div>
-        {exercise.say && !settings.sound && <p className="text-2xl font-bold text-glacier" lang="en">{exercise.say.text}</p>}
+        {exercise.say && !settings.sound && exercise.say.lang === 'en-GB' && <p className="text-2xl font-bold text-glacier" lang="en">{exercise.say.text}</p>}
+        {exercise.say?.secret && !settings.sound && <p className="text-brume">Pour ce jeu, touche le haut-parleur pour écouter.</p>}
 
         <ExercisePlayer key={exercise.id} exercise={exercise} done={status.done} sound={settings.sound} onAnswer={answer} />
 

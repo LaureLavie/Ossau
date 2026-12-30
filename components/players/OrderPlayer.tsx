@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { Figure } from './Figure';
 import type { PlayerProps } from './types';
 
 export function OrderPlayer({ exercise, done, onAnswer }: PlayerProps<'order'>) {
@@ -12,6 +13,7 @@ export function OrderPlayer({ exercise, done, onAnswer }: PlayerProps<'order'>) 
 
   return (
     <div className="space-y-4">
+      {exercise.visual && <Figure visual={exercise.visual} />}
       <div aria-label="Ta réponse" className={`flex min-h-20 gap-2 rounded-2xl border-4 border-dashed border-glacier/60 bg-white p-3 ${layout}`}>
         {shown.map((item, pos) => (
           <motion.button layout key={`${item}-${pos}`} className="bouton" disabled={done} onClick={() => setPicked((p) => p.filter((_, i) => i !== pos))}>
