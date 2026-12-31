@@ -13,7 +13,8 @@ npm test
 ```
 
 ## Comptes et sécurité
-- Un compte parent est obligatoire ; la progression est rangée dans ce compte.
+- Un compte parent est obligatoire ; jusqu'à 6 enfants par compte, chacun avec sa progression.
+- Après une mise à jour, relancer `npm run db:migrate`.
 - Authentification : Better Auth (mots de passe hachés, cookie de session httpOnly, limite d'essais).
 - Lien de réinitialisation valable 1 heure ; les sessions ouvertes sont alors fermées.
 - L'identifiant utilisé pour lire et écrire vient toujours de la session.
