@@ -1,7 +1,6 @@
 import { GRADES, type Category, type ProgressState } from './types';
 
 export const CATEGORIES: Category[] = ['francais', 'maths', 'sciences', 'musique', 'temps', 'defis', 'lsf'];
-export const STORAGE_KEY = 'ossau:v1';
 
 export function initialState(): ProgressState {
   return {
@@ -36,25 +35,24 @@ export function sanitize(raw: unknown): ProgressState {
   };
 }
 
-/** Interface asynchrone : une implémentation Supabase/PostgreSQL pourra la remplacer. */
+/** Où la progression est rangée : ici sur le serveur, dans le compte connecté. */
 export interface ProgressRepository {
   load(): Promise<ProgressState>;
   save(state: ProgressState): Promise<void>;
 }
 
-export const localRepository: ProgressRepository = {
+async function call(init?: RequestInit) {
+  const response = await fetch('/api/progress', { cache: 'no-store', ...init });
+  if (response.status === 401) window.location.assign('/connexion');
+  if (!response.ok) throw new Error(`Erreur ${response.status}`);
+  return response.json();
+}
+
+export const remoteRepository: ProgressRepository = {
   async load() {
-    try {
-      return sanitize(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? 'null'));
-    } catch {
-      return initialState();
-    }
+    return sanitize((await call()).data);
   },
   async save(state) {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      /* navigation privée ou quota plein : la partie continue en mémoire */
-    }
+    await call({ method: 'PUT', body: JSON.stringify(state), keepalive: true });
   },
 };

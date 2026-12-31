@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { AccountSection } from '@/components/AccountSection';
 import { useApp } from '@/components/AppProvider';
 import { DifficultyPicker, Header } from '@/components/Header';
 import { VoiceCheck } from '@/components/VoiceCheck';
@@ -122,6 +123,8 @@ export function ParentSpace() {
           )}
 
           <VoiceCheck />
+
+          <AccountSection />
 
           <section className="carte space-y-3">
             <h2 className="text-lg font-bold">Réinitialisation</h2>

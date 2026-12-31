@@ -3,14 +3,25 @@
 Jeux éducatifs du CP au CM2 (6-10 ans), dessinés au trait continu, au cœur des Pyrénées.
 
 ## Démarrer
+Il faut Node 20.9 ou plus récent et une base PostgreSQL (Neon).
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm test           # moteur adaptatif et exercices
-npm run typecheck
-npm run build && npm start
+cp .env.example .env.local   # puis remplir
+npm run db:migrate           # crée les tables
+npm run dev                  # http://localhost:3000
+npm test
 ```
-Node 20.9 ou plus récent.
+
+## Comptes et sécurité
+- Un compte parent est obligatoire ; la progression est rangée dans ce compte.
+- Authentification : Better Auth (mots de passe hachés, cookie de session httpOnly, limite d'essais).
+- Lien de réinitialisation valable 1 heure ; les sessions ouvertes sont alors fermées.
+- L'identifiant utilisé pour lire et écrire vient toujours de la session.
+- Pas de vérification de l'adresse e-mail à l'inscription : à décider avant l'ouverture au public.
+
+## Mise en ligne
+L'application a besoin d'un serveur Node : GitHub Pages ne convient pas.
+Chez l'hébergeur, déclarer les variables de `.env.example` (`BETTER_AUTH_URL` = adresse publique), puis lancer `npm run db:migrate` une fois.
 
 ## Organisation
 - `app/` : accueil, `jeux/[categorie]`, `sommets`, `parents`
@@ -34,9 +45,6 @@ Auteur et licence sont affichés sous chaque signe (`data/lsf/signes.json`).
 Références recensées à partir du dépôt public `AnaisBZR/signes-en-main`.
 Les nombres attendent des vidéos : voir `data/lsf/nombres.ts`.
 La sélection et la progression par classe sont à faire valider par un enseignant de LSF.
-
-## Brancher une base de données
-Implémenter `ProgressRepository` (`lib/storage.ts`) et l'utiliser dans `AppProvider`.
 
 ## À savoir
 - Les contenus s'inspirent des attendus du CP au CM2 et doivent être relus par un enseignant.
