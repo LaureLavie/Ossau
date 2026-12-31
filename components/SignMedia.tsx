@@ -2,7 +2,6 @@
 
 import { RotateCcw, Snail } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { asset } from '@/lib/asset';
 import type { Media } from '@/lib/types';
 
 function One({ media, label }: { media: Media; label: string }) {
@@ -21,7 +20,7 @@ function One({ media, label }: { media: Media; label: string }) {
         </p>
       ) : media.type === 'video' ? (
         <>
-          <video ref={video} src={asset(media.url)} autoPlay muted loop playsInline aria-label={label} onError={() => setFailed(true)} className="mx-auto max-h-72 w-full rounded-2xl bg-ardoise/5" />
+          <video ref={video} src={media.url} autoPlay muted loop playsInline aria-label={label} onError={() => setFailed(true)} className="mx-auto max-h-72 w-full rounded-2xl bg-ardoise/5" />
           <div className="flex justify-center gap-2">
             <button
               type="button"
@@ -41,7 +40,7 @@ function One({ media, label }: { media: Media; label: string }) {
         </>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={asset(media.url)} alt={label} onError={() => setFailed(true)} className="mx-auto max-h-60 rounded-2xl" />
+        <img src={media.url} alt={label} onError={() => setFailed(true)} className="mx-auto max-h-60 rounded-2xl" />
       )}
       <figcaption className="text-xs text-brume">
         {media.page ? (

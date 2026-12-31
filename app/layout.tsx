@@ -6,7 +6,6 @@ import '@fontsource/opendyslexic/400.css';
 import '@fontsource/opendyslexic/700.css';
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { AppProvider } from '@/components/AppProvider';
 
 export const metadata: Metadata = {
   title: 'Ossau & Savoirs',
@@ -19,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr">
       <body className="min-h-dvh antialiased">
-        <AppProvider>{children}</AppProvider>
+        {children}
       </body>
     </html>
   );

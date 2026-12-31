@@ -2,7 +2,6 @@
 
 import { motion, type TargetAndTransition } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { asset } from '@/lib/asset';
 import type { MascotId } from '@/lib/types';
 
 export const MASCOTS: Record<MascotId, { name: string; trait: string; hello: string }> = {
@@ -27,7 +26,7 @@ export function Mascot({ id, mood = 'calme', size = 140 }: { id: MascotId; mood?
     // eslint-disable-next-line @next/next/no-img-element
     <motion.img
       key={mood}
-      src={asset(`/mascottes/${id}.webp`)}
+      src={`/mascottes/${id}.webp`}
       alt={MASCOTS[id].name}
       width={size}
       height={size}
