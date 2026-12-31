@@ -8,6 +8,7 @@ import { GameSession } from '@/components/GameSession';
 import { DifficultyPicker, Header } from '@/components/Header';
 import { ProfileForm } from '@/components/Home';
 import { Mascot } from '@/components/Mascot';
+import { SignBook } from '@/components/SignBook';
 import { ACTIVITIES, CATEGORY_INFO } from '@/data/exercises';
 import type { Activity, Category } from '@/lib/types';
 
@@ -31,6 +32,7 @@ export function CategoryScreen({ category }: { category: Category }) {
             <h1 className="text-3xl font-bold">{info.title}</h1>
           </div>
           <DifficultyPicker />
+          {category === 'lsf' && <SignBook />}
           <ul className="space-y-3">
             {ACTIVITIES.filter((a) => a.category === category && (!a.grades || a.grades.includes(state.profile!.grade))).map((a) => (
               <li key={a.id}>

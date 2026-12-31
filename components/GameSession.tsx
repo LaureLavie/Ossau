@@ -5,6 +5,7 @@ import { Lightbulb, PawPrint, Timer, Volume2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '@/components/AppProvider';
 import { Mascot, type Mood } from '@/components/Mascot';
+import { SignMedia } from '@/components/SignMedia';
 import { ExercisePlayer } from '@/components/players/ExercisePlayer';
 import { fastLimit, type Shift } from '@/lib/adaptive';
 import { chime } from '@/lib/audio';
@@ -183,6 +184,8 @@ export function GameSession({ activity, onExit }: { activity: Activity; onExit: 
         </div>
         {exercise.say && !settings.sound && exercise.say.lang === 'en-GB' && <p className="text-2xl font-bold text-glacier" lang="en">{exercise.say.text}</p>}
         {exercise.say?.secret && !settings.sound && <p className="text-brume">Pour ce jeu, touche le haut-parleur pour écouter.</p>}
+
+        {exercise.media && <SignMedia key={exercise.id} media={exercise.media} />}
 
         <ExercisePlayer key={exercise.id} exercise={exercise} done={status.done} sound={settings.sound} onAnswer={answer} />
 

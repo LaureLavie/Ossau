@@ -1,0 +1,508 @@
+{
+ "expressions": [
+  {
+   "label": "Bonjour",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/LL-Q33302_%28fsl%29-Laura_Jauvert-Bonjour.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Bonjour.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Salut",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/LL-Q33302_%28fsl%29-Taliba31-salut.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Taliba31-salut.webm",
+    "author": "Taliba31",
+    "license": "CC0"
+   }
+  },
+  {
+   "label": "Au revoir",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/LL-Q33302_%28fsl%29-Laura_Jauvert-Au_revoir.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Au_revoir.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Merci",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/LL-Q33302_%28fsl%29-Laura_Jauvert-Merci.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Merci.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "S'il vous plaît",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/LL-Q33302_%28fsl%29-Laura_Jauvert-S%27il_vous_plait.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-S%27il_vous_plait.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Oui",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/LL-Q33302_%28fsl%29-Laura_Jauvert-Oui.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Oui.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Non",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/LL-Q33302_%28fsl%29-Laura_Jauvert-Non.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Non.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Pardon",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/LL-Q33302_%28fsl%29-Laura_Jauvert-Pardon.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Pardon.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "À bientôt",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/LL-Q33302_%28fsl%29-Laura_Jauvert-%C3%80_bient%C3%B4t.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-%C3%80_bient%C3%B4t.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Bonsoir",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/LL-Q33302_%28fsl%29-Laura_Jauvert-Bonsoir.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Bonsoir.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Ça va",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/LL-Q33302_%28fsl%29-Laura_Jauvert-%C3%87a_va.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-%C3%87a_va.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "De rien",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/LL-Q33302_%28fsl%29-Laura_Jauvert-De_rien.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-De_rien.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Bonne journée",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/LL-Q33302_%28fsl%29-Laura_Jauvert-Bonne_journ%C3%A9e.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Bonne_journ%C3%A9e.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  }
+ ],
+ "couleurs": [
+  {
+   "label": "Rouge",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/LL-Q33302_%28fsl%29-Laura_Jauvert-Rouge.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Rouge.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Bleu",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/LL-Q33302_%28fsl%29-Laura_Jauvert-Bleu.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Bleu.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Vert",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/LL-Q33302_%28fsl%29-Laura_Jauvert-Vert.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Vert.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Jaune",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Jaune.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:Jaune.webm",
+    "author": "Original video: Jauvert LauraVideo editing: Edouard-lopez",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Noir",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/LL-Q33302_%28fsl%29-Laura_Jauvert-Noir.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Noir.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Blanc",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/LL-Q33302_%28fsl%29-Laura_Jauvert-Blanc.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Blanc.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Orange",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/LL-Q33302_%28fsl%29-Laura_Jauvert-Orange.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Orange.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Rose",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/LL-Q33302_%28fsl%29-Laura_Jauvert-Rose.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Rose.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Violet",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/LL-Q33302_%28fsl%29-Laura_Jauvert-Violet.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Violet.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Gris",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Gris.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:Gris.webm",
+    "author": "Original video: Jauvert LauraVideo editing: Edouard-lopez",
+    "license": "CC BY 3.0"
+   }
+  },
+  {
+   "label": "Marron",
+   "media": {
+    "type": "video",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/LL-Q33302_%28fsl%29-Laura_Jauvert-Marron.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:LL-Q33302_(fsl)-Laura_Jauvert-Marron.webm",
+    "author": "Laura Jauvert",
+    "license": "CC BY 3.0"
+   }
+  }
+ ],
+ "alphabet": [
+  {
+   "label": "A",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/LSF_LettreA.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreA.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "B",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/LSF_LettreB.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreB.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "C",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/LSF_LettreC.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreC.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "D",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/LSF_LettreD.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreD.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "E",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/LSF_LettreE.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreE.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "F",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/LSF_LettreF.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreF.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "G",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/LSF_LettreG.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreG.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "H",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/LSF_LettreH.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreH.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "I",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/LSF_LettreI.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreI.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "J",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/LSF_LettreJ.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreJ.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "K",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/LSF_LettreK.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreK.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "L",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/LSF_LettreL.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreL.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "M",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/LSF_LettreM.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreM.jpg",
+    "author": "Clairette",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "N",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/LSF_LettreN.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreN.jpg",
+    "author": "Clairette",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "O",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/LSF_LettreO.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreO.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "P",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/LSF_LettreP.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreP.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "Q",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/LSF_LettreQ.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreQ.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "R",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LSF_LettreR.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreR.jpg",
+    "author": "Clairette",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "S",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/LSF_LettreS.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreS.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "T",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/LSF_LettreT.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreT.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "U",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/LSF_LettreU.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreU.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "V",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/LSF_LettreV.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreV.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "W",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/LSF_LettreW.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreW.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "X",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/LSF_LettreX.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreX.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "Y",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/LSF_LettreY.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreY.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  },
+  {
+   "label": "Z",
+   "media": {
+    "type": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/LSF_LettreZ.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LSF_LettreZ.jpg",
+    "author": "Beao",
+    "license": "CC BY-SA 3.0"
+   }
+  }
+ ]
+}

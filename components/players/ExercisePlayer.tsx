@@ -8,6 +8,7 @@ import { MelodyPlayer, MemoryPlayer, RhythmPlayer } from './MusicPlayers';
 import { NumberPlayer } from './NumberPlayer';
 import { OrderPlayer } from './OrderPlayer';
 import { SortPlayer } from './SortPlayer';
+import { TracePlayer } from './TracePlayer';
 
 interface Props {
   exercise: Exercise;
@@ -26,6 +27,7 @@ export function ExercisePlayer({ exercise, ...rest }: Props) {
     case 'clock': return <ClockPlayer exercise={exercise} {...rest} />;
     case 'melody': return <MelodyPlayer exercise={exercise} {...rest} />;
     case 'rhythm': return <RhythmPlayer exercise={exercise} {...rest} />;
+    case 'trace': return <TracePlayer exercise={exercise} {...rest} />;
     case 'memory': return <MemoryPlayer exercise={exercise} {...rest} />;
   }
 }

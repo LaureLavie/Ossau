@@ -3,13 +3,16 @@ import { anglaisActivities } from './anglais';
 import { defisActivities } from './defis';
 import { francaisActivities } from './francais';
 import { lectureActivities } from './lecture';
+import { lsfActivities } from './lsf';
 import { mathsActivities } from './maths';
 import { musiqueActivities } from './musique';
 import { sciencesActivities } from './sciences';
 import { tempsActivities } from './temps';
+import { traceActivities } from './trace';
 
 /** Pour ajouter un jeu : créer une Activity et l'ajouter à sa matière. */
 export const ACTIVITIES: Activity[] = [
+  ...traceActivities,
   ...lectureActivities,
   ...francaisActivities,
   ...anglaisActivities,
@@ -18,6 +21,7 @@ export const ACTIVITIES: Activity[] = [
   ...musiqueActivities,
   ...tempsActivities,
   ...defisActivities,
+  ...lsfActivities,
 ];
 
 export const CATEGORY_INFO: Record<Category, { title: string; subtitle: string; color: string; mascot: MascotId }> = {
@@ -27,4 +31,5 @@ export const CATEGORY_INFO: Record<Category, { title: string; subtitle: string; 
   musique: { title: 'Musique', subtitle: 'Mélodies et rythmes', color: 'var(--color-miel)', mascot: 'marmotte' },
   temps: { title: 'Heure et agenda', subtitle: 'Horloge, jours, saisons', color: 'var(--color-terracotta)', mascot: 'isard' },
   defis: { title: 'Défis', subtitle: 'Un peu de tout', color: 'var(--color-sapin)', mascot: 'loup' },
+  lsf: { title: 'Langue des signes', subtitle: 'Alphabet, couleurs, politesse', color: 'var(--color-glacier)', mascot: 'marmotte' },
 };

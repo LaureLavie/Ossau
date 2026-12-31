@@ -28,6 +28,13 @@ Un niveau (1 à 3) par catégorie. 3 réussites d'affilée au premier essai, san
 - Un jeu : une `Activity` (`lib/types.ts`) ajoutée à la liste de sa matière.
 - Un type d'interaction : un nouveau `kind` dans `Exercise`, puis son composant dans `ExercisePlayer`.
 
+## Langue des signes (LSF)
+Vidéos et photos sous licence libre, lues depuis Wikimedia Commons : connexion Internet nécessaire.
+Auteur et licence sont affichés sous chaque signe (`data/lsf/signes.json`).
+Références recensées à partir du dépôt public `AnaisBZR/signes-en-main`.
+Les nombres attendent des vidéos : voir `data/lsf/nombres.ts`.
+La sélection et la progression par classe sont à faire valider par un enseignant de LSF.
+
 ## Brancher une base de données
 Implémenter `ProgressRepository` (`lib/storage.ts`) et l'utiliser dans `AppProvider`.
 

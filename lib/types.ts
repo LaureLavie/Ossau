@@ -1,7 +1,7 @@
 export const GRADES = ['CP', 'CE1', 'CE2', 'CM1', 'CM2'] as const;
 export type Grade = (typeof GRADES)[number];
 export type Difficulty = 1 | 2 | 3;
-export type Category = 'francais' | 'maths' | 'sciences' | 'musique' | 'temps' | 'defis';
+export type Category = 'francais' | 'maths' | 'sciences' | 'musique' | 'temps' | 'defis' | 'lsf';
 export type MascotId = 'marmotte' | 'isard' | 'gypaete' | 'ours' | 'loup';
 
 export type Visual =
@@ -11,10 +11,21 @@ export type Visual =
   | { type: 'clock'; hour: number; minute: number }
   | { type: 'emoji'; value: string };
 
+export interface Media {
+  type: 'video' | 'image';
+  url: string;
+  author: string;
+  license: string;
+  /** Page d'origine, pour l'attribution. */
+  page?: string;
+}
+
 interface Base {
   /** Identifie le contenu : sert à éviter les répétitions dans une partie. */
   id: string;
   prompt: string;
+  /** Signe(s) LSF à observer ; plusieurs pour un mot épelé. */
+  media?: Media[];
   hint: string;
   explanation: string;
   /** Texte lu à voix haute à la demande (écoute en anglais). */
@@ -30,7 +41,8 @@ export type Exercise =
   | (Base & { kind: 'clock'; hour: number; minute: number; step: number })
   | (Base & { kind: 'melody'; notes: number[] })
   | (Base & { kind: 'rhythm'; beats: ('court' | 'long')[] })
-  | (Base & { kind: 'memory'; notes: number[] });
+  | (Base & { kind: 'memory'; notes: number[] })
+  | (Base & { kind: 'trace'; letter: string; strokes: string[]; tolerance: number });
 
 export interface GenContext {
   grade: Grade;

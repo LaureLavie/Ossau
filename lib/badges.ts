@@ -23,6 +23,7 @@ const SPECIALS: [Category, string][] = [
   ['musique', 'Sommet des Échos'],
   ['temps', 'Sommet du Temps'],
   ['defis', 'Sommet des Défis'],
+  ['lsf', 'Sommet des Signes'],
 ];
 
 export function firstTries(state: ProgressState, category: Category): number {

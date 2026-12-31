@@ -1,6 +1,6 @@
 import { GRADES, type Category, type ProgressState } from './types';
 
-export const CATEGORIES: Category[] = ['francais', 'maths', 'sciences', 'musique', 'temps', 'defis'];
+export const CATEGORIES: Category[] = ['francais', 'maths', 'sciences', 'musique', 'temps', 'defis', 'lsf'];
 export const STORAGE_KEY = 'ossau:v1';
 
 export function initialState(): ProgressState {

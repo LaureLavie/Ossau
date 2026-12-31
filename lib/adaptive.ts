@@ -38,7 +38,7 @@ export function adapt(
 }
 
 const LIMITS: Record<Exercise['kind'], number> = {
-  choice: 20, number: 25, order: 40, hangman: 70, sort: 60, clock: 35, melody: 40, rhythm: 40, memory: 100,
+  choice: 20, number: 25, order: 40, hangman: 70, sort: 60, clock: 35, melody: 40, rhythm: 40, memory: 100, trace: 90,
 };
 
 /** Seuil de rapidité en ms, plus large pour les jeunes lecteurs. */

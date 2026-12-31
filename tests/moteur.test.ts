@@ -53,6 +53,7 @@ function check(e: Exercise) {
     case 'hangman': expect(e.word).toMatch(/^[A-Z]+$/); break;
     case 'sort': e.items.forEach((i) => expect(e.bins).toContain(i.bin)); break;
     case 'clock': expect(e.minute % e.step).toBe(0); break;
+    case 'trace': expect(e.strokes.length).toBeGreaterThan(0); e.strokes.forEach((d) => expect(d).toMatch(/^M[\d.]+ [\d.]+/)); break;
     case 'memory': e.notes.forEach((n) => expect(e.notes.filter((m) => m === n)).toHaveLength(2)); break;
   }
 }
