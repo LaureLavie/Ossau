@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useApp } from '@/components/AppProvider';
 import { DifficultyPicker, Header } from '@/components/Header';
+import { VoiceCheck } from '@/components/VoiceCheck';
 import { CATEGORY_INFO } from '@/data/exercises';
 import { CATEGORIES } from '@/lib/storage';
 import { GRADES, type ProgressState } from '@/lib/types';
@@ -119,6 +120,8 @@ export function ParentSpace() {
               ))}
             </section>
           )}
+
+          <VoiceCheck />
 
           <section className="carte space-y-3">
             <h2 className="text-lg font-bold">Réinitialisation</h2>

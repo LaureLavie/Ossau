@@ -80,7 +80,7 @@ export function GameSession({ activity, onExit }: { activity: Activity; onExit: 
   useEffect(() => {
     if (!round) return;
     const { exercise } = round;
-    if (settings.autoRead) speak(exercise.prompt, 'fr-FR', settings.sound ? exercise.say : undefined);
+    if (settings.autoRead) speak(exercise.prompt, 'fr-FR', { then: settings.sound ? exercise.say : undefined });
     else if (exercise.say && settings.sound) speak(exercise.say.text, exercise.say.lang);
   }, [round]); // eslint-disable-line react-hooks/exhaustive-deps
 

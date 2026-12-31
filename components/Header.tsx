@@ -3,6 +3,7 @@
 import { Lock, Mountain, PawPrint, Volume2, VolumeX } from 'lucide-react';
 import Link from 'next/link';
 import { useApp } from '@/components/AppProvider';
+import { asset } from '@/lib/asset';
 import { GRADES, type Grade } from '@/lib/types';
 
 export function Header() {
@@ -12,7 +13,7 @@ export function Header() {
     <header className="flex flex-wrap items-center gap-2 py-3">
       <Link href="/" className="mr-auto flex items-center gap-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/mascottes/logo.webp" alt="" width={52} height={52} />
+        <img src={asset('/mascottes/logo.webp')} alt="" width={52} height={52} />
         <span className="font-titre text-xl font-bold">Ossau &amp; Savoirs</span>
       </Link>
       {profile && (

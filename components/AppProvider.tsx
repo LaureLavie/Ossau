@@ -2,6 +2,7 @@
 
 import { MotionConfig } from 'framer-motion';
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { unlockSpeech } from '@/lib/speech';
 import { initialState, localRepository } from '@/lib/storage';
 import type { ProgressState } from '@/lib/types';
 
@@ -24,6 +25,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     void localRepository.load().then(setState);
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('pointerdown', unlockSpeech, { once: true });
+    return () => window.removeEventListener('pointerdown', unlockSpeech);
   }, []);
 
   useEffect(() => {
