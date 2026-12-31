@@ -1,12 +1,12 @@
 'use client';
 
-import { Lock, Mountain, PawPrint, Volume2, VolumeX } from 'lucide-react';
+import { Lock, Mountain, PawPrint, Users, Volume2, VolumeX } from 'lucide-react';
 import Link from 'next/link';
 import { useApp } from '@/components/AppProvider';
 import { GRADES, type Grade } from '@/lib/types';
 
 export function Header() {
-  const { state, update } = useApp();
+  const { state, update, children, selectChild } = useApp();
   const { profile, settings } = state;
   return (
     <header className="flex flex-wrap items-center gap-2 py-3">
@@ -21,6 +21,11 @@ export function Header() {
             <PawPrint className="text-miel" aria-hidden /> {state.paws}
             <span className="sr-only">empreintes</span>
           </span>
+          {children.length > 0 && (
+            <button className="bouton min-h-11 px-3 text-base" onClick={() => selectChild(null)} aria-label={`Changer d’enfant (${profile.name} joue)`}>
+              <Users size={18} /> {profile.name}
+            </button>
+          )}
           <select
             aria-label="Classe"
             className="bouton min-h-11 px-2"

@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AccountSection } from '@/components/AccountSection';
+import { ChildrenSection } from '@/components/ChildrenSection';
 import { useApp } from '@/components/AppProvider';
 import { DifficultyPicker, Header } from '@/components/Header';
 import { VoiceCheck } from '@/components/VoiceCheck';
@@ -37,10 +38,14 @@ function Gate({ onOpen }: { onOpen: () => void }) {
   );
 }
 
+/* Reste ouvert quand on change d'enfant ; se referme au rechargement ou en quittant la page. */
+let unlocked = false;
+
 export function ParentSpace() {
   const { state, update, reset } = useApp();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => unlocked);
   const [confirming, setConfirming] = useState(false);
+  useEffect(() => () => void setTimeout(() => { if (!window.location.pathname.startsWith('/parents')) unlocked = false; }), []);
 
   const toggles: [keyof ProgressState['settings'], string][] = [
     ['sound', 'Sons'],
@@ -53,10 +58,12 @@ export function ParentSpace() {
     <main className="mx-auto max-w-3xl px-4 pb-10">
       <Header />
       {!open ? (
-        <Gate onOpen={() => setOpen(true)} />
+        <Gate onOpen={() => { unlocked = true; setOpen(true); }} />
       ) : (
         <div className="space-y-4">
-          <h1 className="text-2xl font-bold">Suivi et réglages</h1>
+          <h1 className="text-2xl font-bold">Suivi et réglages{state.profile ? ` de ${state.profile.name}` : ''}</h1>
+
+          <ChildrenSection />
 
           <section className="carte overflow-x-auto">
             <h2 className="mb-2 text-lg font-bold">Réussites au premier essai</h2>
@@ -130,12 +137,12 @@ export function ParentSpace() {
             <h2 className="text-lg font-bold">Réinitialisation</h2>
             {confirming ? (
               <div className="flex flex-wrap items-center gap-3">
-                <p>Effacer le profil, les empreintes et les statistiques ?</p>
+                <p>Effacer les empreintes et les statistiques de {state.profile?.name} ?</p>
                 <button className="bouton border-terracotta text-terracotta" onClick={() => { reset(); setConfirming(false); }}>Oui, effacer</button>
                 <button className="bouton" onClick={() => setConfirming(false)}>Annuler</button>
               </div>
             ) : (
-              <button className="bouton" onClick={() => setConfirming(true)}>Tout réinitialiser</button>
+              <button className="bouton" onClick={() => setConfirming(true)}>Effacer sa progression</button>
             )}
           </section>
         </div>

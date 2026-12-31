@@ -13,7 +13,8 @@ npm test
 ```
 
 ## Comptes et sécurité
-- Un compte parent est obligatoire ; la progression est rangée dans ce compte.
+- Un compte parent est obligatoire ; jusqu'à 6 enfants par compte, chacun avec sa progression.
+- Après une mise à jour, relancer `npm run db:migrate`.
 - Authentification : Better Auth (mots de passe hachés, cookie de session httpOnly, limite d'essais).
 - Lien de réinitialisation valable 1 heure ; les sessions ouvertes sont alors fermées.
 - L'identifiant utilisé pour lire et écrire vient toujours de la session.
@@ -22,6 +23,10 @@ npm test
 ## Mise en ligne
 L'application a besoin d'un serveur Node : GitHub Pages ne convient pas.
 Chez l'hébergeur, déclarer les variables de `.env.example` (`BETTER_AUTH_URL` = adresse publique), puis lancer `npm run db:migrate` une fois.
+
+### E-mails avec Gmail
+
+Activer la validation en deux étapes sur le compte Google, créer un mot de passe d’application, puis renseigner `EMAIL_USERNAME`, `EMAIL_PASSWORD` et `EMAIL_FROM` (en local dans `.env.local`, en ligne chez l’hébergeur). Gmail limite le nombre d’envois quotidiens : pour un grand nombre de parents, passer à un service d’envoi avec son propre nom de domaine.
 
 ## Organisation
 - `app/` : accueil, `jeux/[categorie]`, `sommets`, `parents`
