@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { GRAMMAIRE } from '@/data/banques/grammaire';
+import { MUSIQUE_QUIZ } from '@/data/banques/musique';
+import { SCIENCES_PLUS } from '@/data/banques/sciences';
+import { CALENDRIER_PLUS } from '@/data/banques/temps';
+import { freshest, remember } from '@/lib/history';
 import { ACTIVITIES } from '@/data/exercises';
 import { adapt } from '@/lib/adaptive';
 import { record } from '@/lib/progress';
@@ -57,6 +62,33 @@ function check(e: Exercise) {
     case 'memory': e.notes.forEach((n) => expect(e.notes.filter((m) => m === n)).toHaveLength(2)); break;
   }
 }
+
+describe('banques de questions', () => {
+  const banks = { GRAMMAIRE, SCIENCES_PLUS, MUSIQUE_QUIZ, CALENDRIER_PLUS };
+
+  it.each(Object.entries(banks))('%s : trois réponses distinctes, une explication, pas de doublon', (_, bank) => {
+    for (const grade of GRADES) {
+      const all = bank[grade].flat();
+      expect(new Set(all.map((q) => q[0])).size, `doublon ${grade}`).toBe(all.length);
+      for (const [q, a, wrong, why] of all) {
+        expect([q, a, ...wrong, why].every((x) => x && x.trim() === x), q).toBe(true);
+        expect(new Set([a, ...wrong]).size, q).toBe(3);
+      }
+    }
+  });
+
+  it('évite les questions déjà vues d’une partie à l’autre', () => {
+    const quiz = ACTIVITIES.find((a) => a.id === 'curieux')!;
+    let history: string[] = [];
+    const shown: string[] = [];
+    for (let i = 0; i < 12; i++) {
+      const e = freshest(() => quiz.generate({ grade: 'CP', difficulty: 1, rng: Math.random, seen: new Set() }), history, new Set(), 400);
+      history = remember(history, e.id);
+      shown.push(e.id);
+    }
+    expect(new Set(shown).size).toBe(12);
+  });
+});
 
 describe('exercices', () => {
   it('au moins un jeu par catégorie', () => CATEGORIES.forEach((c) => expect(ACTIVITIES.some((a) => a.category === c)).toBe(true)));

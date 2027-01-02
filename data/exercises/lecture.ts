@@ -8,17 +8,17 @@ const W = (syllables: string, image: string): Word => ({ word: syllables.replace
 
 /** 1 : syllabes simples. 2 : plus de consonnes. 3 : sons complexes (ou, on, oi, ch…). */
 export const WORDS: Word[][] = [
-  [W('mo-to', '🏍️'), W('vé-lo', '🚲'), W('la-ma', '🦙'), W('lu-ne', '🌙'), W('so-fa', '🛋️'), W('to-ma-te', '🍅'), W('sa-la-de', '🥗')],
-  [W('ba-na-ne', '🍌'), W('ca-nard', '🦆'), W('tor-tue', '🐢'), W('ce-ri-se', '🍒'), W('fu-sée', '🚀'), W('ro-be', '👗'), W('pom-me', '🍎')],
-  [W('mou-ton', '🐑'), W('pois-son', '🐟'), W('cha-peau', '🎩'), W('mai-son', '🏠'), W('co-chon', '🐷'), W('la-pin', '🐰'), W('é-toi-le', '⭐'), W('bal-lon', '🎈')],
+  [W('mo-to', '🏍️'), W('vé-lo', '🚲'), W('la-ma', '🦙'), W('lu-ne', '🌙'), W('so-fa', '🛋️'), W('to-ma-te', '🍅'), W('sa-la-de', '🥗'), W('ro-bot', '🤖'), W('ra-dis', '🌱'), W('ca-fé', '☕'), W('li-la', '🌸'), W('pu-ma', '🐆'), W('ko-a-la', '🐨'), W('ki-wi', '🥝')],
+  [W('ba-na-ne', '🍌'), W('ca-nard', '🦆'), W('tor-tue', '🐢'), W('ce-ri-se', '🍒'), W('fu-sée', '🚀'), W('ro-be', '👗'), W('pom-me', '🍎'), W('ca-rot-te', '🥕'), W('tu-li-pe', '🌷'), W('gi-ra-fe', '🦒'), W('pi-ra-te', '🏴‍☠️'), W('ca-mé-ra', '📷'), W('li-vre', '📖'), W('sa-pin', '🌲'), W('ti-gre', '🐯'), W('zè-bre', '🦓'), W('a-na-nas', '🍍'), W('é-co-le', '🏫')],
+  [W('mou-ton', '🐑'), W('pois-son', '🐟'), W('cha-peau', '🎩'), W('mai-son', '🏠'), W('co-chon', '🐷'), W('la-pin', '🐰'), W('é-toi-le', '⭐'), W('bal-lon', '🎈'), W('cham-pi-gnon', '🍄'), W('oi-seau', '🐦'), W('gâ-teau', '🎂'), W('ba-teau', '⛵'), W('dau-phin', '🐬'), W('che-val', '🐴'), W('mon-ta-gne', '⛰️'), W('gre-nouil-le', '🐸'), W('a-beil-le', '🐝'), W('é-cu-reuil', '🐿️'), W('pa-pil-lon', '🦋'), W('es-car-got', '🐌')],
 ];
 
 const syllables = (consonants: string[], vowels: string[]) => consonants.flatMap((c) => vowels.map((v) => c + v));
 
 export const SYLLABLES: string[][] = [
-  syllables(['l', 'm', 'r', 's'], ['a', 'i', 'o', 'u', 'é']),
-  syllables(['p', 't', 'n', 'f', 'v', 'b', 'd'], ['a', 'i', 'o', 'u', 'é']),
-  syllables(['m', 'l', 'r', 'p', 'b', 'ch'], ['ou', 'on', 'an', 'oi']),
+  syllables(['l', 'm', 'r', 's'], ['a', 'i', 'o', 'u', 'é', 'e']),
+  syllables(['p', 't', 'n', 'f', 'v', 'b', 'd', 'j', 'z'], ['a', 'i', 'o', 'u', 'é']),
+  syllables(['m', 'l', 'r', 'p', 'b', 'ch', 't', 'v', 'br', 'tr', 'pl'], ['ou', 'on', 'an', 'oi', 'in']),
 ];
 
 /** Élément jamais vu du niveau, sinon du niveau inférieur. */

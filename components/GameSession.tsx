@@ -12,6 +12,7 @@ import { chime } from '@/lib/audio';
 import { record } from '@/lib/progress';
 import { speak } from '@/lib/speech';
 import type { Activity, Difficulty, Exercise, Grade } from '@/lib/types';
+import { freshest, loadHistory, remember, saveHistory } from '@/lib/history';
 
 interface Round {
   number: number;
@@ -43,7 +44,7 @@ const SHIFTS = {
 const STAGES = ['Sentier Facile', 'Crête Intermédiaire', 'Sommet Expert'];
 
 export function GameSession({ activity, onExit }: { activity: Activity; onExit: () => void }) {
-  const { state, update } = useApp();
+  const { state, update, activeId } = useApp();
   const { settings } = state;
   const mascot = state.profile!.mascot;
   const grade = state.profile!.grade;
@@ -57,10 +58,10 @@ export function GameSession({ activity, onExit }: { activity: Activity; onExit: 
   const [seconds, setSeconds] = useState(0);
 
   const next = (number: number, withHint: boolean) => {
-    let exercise = activity.generate({ grade, difficulty, rng: Math.random, seen: seen.current });
-    for (let i = 0; i < 20 && seen.current.has(exercise.id); i++) {
-      exercise = activity.generate({ grade, difficulty, rng: Math.random, seen: seen.current });
-    }
+    const childId = activeId ?? 'enfant';
+    const history = loadHistory(childId);
+    const exercise = freshest(() => activity.generate({ grade, difficulty, rng: Math.random, seen: seen.current }), history, seen.current);
+    saveHistory(childId, remember(history, exercise.id));
     seen.current.add(seen.current.has(exercise.id) ? `${exercise.id}#${number}` : exercise.id);
     setStatus(fresh(withHint));
     setRound({ number, exercise, grade, difficulty, startedAt: Date.now() });

@@ -1,3 +1,5 @@
+import { merge } from '@/data/banques/format';
+import { AGENDA_PLUS, CALENDRIER_PLUS } from '@/data/banques/temps';
 import type { Activity, Exercise, GenContext } from '@/lib/types';
 import { draw, gradeIndex, int, pick, quizExercise, scramble, type Bank, type Quiz } from './helpers';
 
@@ -41,7 +43,7 @@ function setClock(ctx: GenContext): Exercise {
   };
 }
 
-const DAYS: Bank<[string, string[]]> = {
+const DAYS_BASE: Bank<[string, string[]]> = {
   CP: [
     [['La journée de la marmotte', ['Se réveiller', 'Manger des fleurs', 'Dormir']]],
     [['La journée d’école', ['Se lever', 'Aller à l’école', 'Goûter', 'Se coucher']]],
@@ -69,7 +71,7 @@ const DAYS: Bank<[string, string[]]> = {
   ],
 };
 
-const CALENDAR: Bank<Quiz> = {
+const CALENDAR_BASE: Bank<Quiz> = {
   CP: [
     [['Quel jour vient après lundi ?', 'mardi', ['jeudi', 'dimanche'], 'Lundi, mardi, mercredi…'], ['Quand le soleil se lève, c’est…', 'le matin', ['le soir', 'la nuit'], 'La journée commence.']],
     [['Combien de jours dans une semaine ?', '7', ['5', '10'], 'De lundi à dimanche.'], ['Quel jour est avant dimanche ?', 'samedi', ['lundi', 'vendredi'], '… vendredi, samedi, dimanche.']],
@@ -96,6 +98,9 @@ const CALENDAR: Bank<Quiz> = {
     [['4500 secondes, c’est…', '1 h 15', ['45 min', '1 h 50'], '3600 s + 900 s.'], ['En quel siècle sommes-nous en 2000 ?', 'le XXe', ['le XXIe', 'le XIXe'], 'Le XXIe siècle commence en 2001.']],
   ],
 };
+
+const DAYS = merge(DAYS_BASE, AGENDA_PLUS);
+const CALENDAR = merge(CALENDAR_BASE, CALENDRIER_PLUS);
 
 export const tempsActivities: Activity[] = [
   { id: 'aiguilles', category: 'temps', title: 'Règle l’horloge', description: 'Déplace les aiguilles à la bonne heure.', mascot: 'marmotte', rounds: 5, generate: setClock },

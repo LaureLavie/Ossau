@@ -17,7 +17,7 @@ export const SIGNS = {
 
 /** Le nombre de signes proposés grandit avec la classe et la difficulté. */
 function pool(ctx: GenContext, list: Sign[]) {
-  return list.slice(0, 4 + gradeIndex(ctx.grade) + (ctx.difficulty - 1) * 3);
+  return list.slice(0, 7 + gradeIndex(ctx.grade) * 2 + (ctx.difficulty - 1) * 5);
 }
 
 function signQuiz(ctx: GenContext, list: Sign[], prefix: string, question: string) {
@@ -36,12 +36,12 @@ function signQuiz(ctx: GenContext, list: Sign[], prefix: string, question: strin
 
 /* Mots à épeler, sans accent : un par case [classe]. */
 const SPELLED = [
-  ['AMI', 'LAC', 'SAC', 'PIC'],
-  ['OURS', 'LOUP', 'PAPA', 'LUNE'],
-  ['ISARD', 'SAPIN', 'NEIGE', 'MAMAN'],
-  ['BERGER', 'REFUGE', 'SOMMET', 'NUAGE'],
-  ['MARMOTTE', 'GYPAETE', 'PYRENEES', 'MONTAGNE'],
-];
+  'AMI LAC SAC PIC BOL LIT RAT NID MUR SOL ROI FEU NEZ JUS SEL COQ BUS VIN ILE OIE',
+  'OURS LOUP PAPA LUNE CHAT PAIN LAIT TOIT BOIS ROBE PONT MOTO VELO POMME JOUE PLUIE VENT PRE NUIT CIEL',
+  'ISARD SAPIN NEIGE MAMAN LAPIN FLEUR ROUTE LIVRE CHIEN POULE VACHE FORET SOLEIL HERBE PIERRE GLACE SOURIS AIGLE TRAIN ECOLE',
+  'BERGER REFUGE SOMMET NUAGE MOUTON BREBIS SENTIER VALLEE CABANE JARDIN RENARD CHEVAL OISEAU BATEAU ORANGE CITRON FROMAGE VILLAGE CASTOR HIBOU',
+  'MARMOTTE GYPAETE PYRENEES MONTAGNE GLACIER CASCADE TROUPEAU PAPILLON GRENOUILLE ECUREUIL CHAMPIGNON FONTAINE BOUSSOLE PRAIRIE TORRENT COCCINELLE HIRONDELLE LIBELLULE CHOUETTE NOISETTE',
+].map((words) => words.split(' '));
 
 export const lsfActivities: Activity[] = [
   { id: 'lsf-expressions', category: 'lsf', title: 'Bonjour, merci…', description: 'Les expressions de tous les jours.', mascot: 'marmotte', rounds: 5, generate: (ctx) => signQuiz(ctx, SIGNS.expressions, 'lsfe', 'Que veut dire ce signe ?') },

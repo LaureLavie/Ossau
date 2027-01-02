@@ -55,3 +55,7 @@ La sélection et la progression par classe sont à faire valider par un enseigna
 - Les contenus s'inspirent des attendus du CP au CM2 et doivent être relus par un enseignant.
 - Les voix de synthèse dépendent de l'appareil.
 - Le calcul de l'espace parent est une barrière douce, pas une protection.
+
+## Ajouter des questions
+
+Les banques sont dans `data/banques/` : une ligne par question, champs séparés par `|` (par exemple `question|bonne réponse|mauvaise|mauvaise|explication`), rangées par classe puis par difficulté. Lancer `npm test` après modification : les doublons et les champs vides sont signalés. Les questions déjà vues par un enfant repassent en dernier (mémoire gardée sur l’appareil).

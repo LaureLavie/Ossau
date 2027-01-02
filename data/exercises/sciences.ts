@@ -1,7 +1,9 @@
+import { merge } from '@/data/banques/format';
+import { SCIENCES_PLUS } from '@/data/banques/sciences';
 import type { Activity, GenContext } from '@/lib/types';
 import { draw, gradeIndex, pick, quizExercise, scramble, shuffle, type Bank, type Quiz } from './helpers';
 
-export const SCIENCE_QUIZ: Bank<Quiz> = {
+const SCIENCE_BASE: Bank<Quiz> = {
   CP: [
     [
       ['Avec quoi vois-tu ?', 'les yeux', ['les oreilles', 'le nez'], 'Les yeux sont l’organe de la vue.'],
@@ -104,6 +106,8 @@ export const SCIENCE_QUIZ: Bank<Quiz> = {
   ],
 };
 
+export const SCIENCE_QUIZ = merge(SCIENCE_BASE, SCIENCES_PLUS);
+
 type Sort = { from: number; to: number; prompt: string; bins: string[]; items: [string, string][]; why: string };
 
 const SORTS: Sort[] = [
@@ -111,6 +115,13 @@ const SORTS: Sort[] = [
   { from: 0, to: 2, prompt: 'Poils, plumes ou écailles ?', bins: ['Poils', 'Plumes', 'Écailles'], items: [['Ours', 'Poils'], ['Isard', 'Poils'], ['Gypaète', 'Plumes'], ['Chouette', 'Plumes'], ['Truite', 'Écailles'], ['Lézard', 'Écailles']], why: 'Les mammifères ont des poils, les oiseaux des plumes.' },
   { from: 1, to: 4, prompt: 'Range chaque chose selon son état.', bins: ['Solide', 'Liquide', 'Gaz'], items: [['Glaçon', 'Solide'], ['Caillou', 'Solide'], ['Lait', 'Liquide'], ['Pluie', 'Liquide'], ['Vapeur d’eau', 'Gaz'], ['Air', 'Gaz']], why: 'Un solide garde sa forme, un liquide coule, un gaz se répand.' },
   { from: 1, to: 4, prompt: 'Qui mange quoi ?', bins: ['Herbivore', 'Carnivore', 'Omnivore'], items: [['Isard', 'Herbivore'], ['Marmotte', 'Herbivore'], ['Loup', 'Carnivore'], ['Aigle royal', 'Carnivore'], ['Ours brun', 'Omnivore'], ['Sanglier', 'Omnivore']], why: 'On regarde ce que l’animal mange le plus souvent.' },
+  { from: 0, to: 1, prompt: 'Fruit ou légume ?', bins: ['Fruit', 'Légume'], items: [['Pomme', 'Fruit'], ['Fraise', 'Fruit'], ['Banane', 'Fruit'], ['Poire', 'Fruit'], ['Carotte', 'Légume'], ['Poireau', 'Légume'], ['Salade', 'Légume'], ['Chou', 'Légume']], why: 'En cuisine, les fruits se mangent souvent sucrés.' },
+  { from: 0, to: 1, prompt: 'Dans l’eau, sur terre ou dans les airs ?', bins: ['Eau', 'Terre', 'Air'], items: [['Truite', 'Eau'], ['Saumon', 'Eau'], ['Vache', 'Terre'], ['Escargot', 'Terre'], ['Aigle', 'Air'], ['Hirondelle', 'Air']], why: 'On regarde où l’animal se déplace le plus.' },
+  { from: 0, to: 2, prompt: 'Ça flotte ou ça coule ?', bins: ['Flotte', 'Coule'], items: [['Bouchon de liège', 'Flotte'], ['Feuille', 'Flotte'], ['Balle de ping-pong', 'Flotte'], ['Caillou', 'Coule'], ['Clé', 'Coule'], ['Pièce de monnaie', 'Coule']], why: 'Les objets très lourds pour leur taille coulent.' },
+  { from: 1, to: 3, prompt: 'Insecte ou araignée ?', bins: ['Insecte', 'Araignée'], items: [['Abeille', 'Insecte'], ['Fourmi', 'Insecte'], ['Coccinelle', 'Insecte'], ['Papillon', 'Insecte'], ['Épeire', 'Araignée'], ['Tarentule', 'Araignée'], ['Mygale', 'Araignée'], ['Argiope', 'Araignée']], why: 'Un insecte a 6 pattes, une araignée 8.' },
+  { from: 2, to: 4, prompt: 'Ovipare ou vivipare ?', bins: ['Ovipare', 'Vivipare'], items: [['Poule', 'Ovipare'], ['Tortue', 'Ovipare'], ['Grenouille', 'Ovipare'], ['Aigle', 'Ovipare'], ['Brebis', 'Vivipare'], ['Ours', 'Vivipare'], ['Dauphin', 'Vivipare'], ['Chauve-souris', 'Vivipare']], why: 'Les ovipares pondent des œufs.' },
+  { from: 3, to: 4, prompt: 'Conducteur ou isolant ?', bins: ['Conducteur', 'Isolant'], items: [['Cuivre', 'Conducteur'], ['Fer', 'Conducteur'], ['Aluminium', 'Conducteur'], ['Eau salée', 'Conducteur'], ['Verre', 'Isolant'], ['Plastique', 'Isolant'], ['Caoutchouc', 'Isolant'], ['Bois sec', 'Isolant']], why: 'Un conducteur laisse passer le courant.' },
+  { from: 3, to: 4, prompt: 'Étoile, planète ou satellite ?', bins: ['Étoile', 'Planète', 'Satellite'], items: [['Soleil', 'Étoile'], ['Sirius', 'Étoile'], ['Mars', 'Planète'], ['Jupiter', 'Planète'], ['Lune', 'Satellite'], ['Titan', 'Satellite']], why: 'Une étoile brille par elle-même ; un satellite tourne autour d’une planète.' },
   { from: 3, to: 4, prompt: 'Énergie renouvelable ou non ?', bins: ['Renouvelable', 'Non renouvelable'], items: [['Soleil', 'Renouvelable'], ['Vent', 'Renouvelable'], ['Eau des torrents', 'Renouvelable'], ['Pétrole', 'Non renouvelable'], ['Charbon', 'Non renouvelable'], ['Gaz naturel', 'Non renouvelable']], why: 'Une énergie renouvelable se reconstitue vite.' },
 ];
 
@@ -121,6 +132,16 @@ const CYCLES: Cycle[] = [
   { from: 0, to: 2, prompt: 'La vie d’une grenouille.', steps: ['Œuf', 'Têtard', 'Têtard à pattes', 'Grenouille'], why: 'C’est une métamorphose.' },
   { from: 1, to: 4, prompt: 'Le cycle de l’eau, en partant du lac.', steps: ['Le soleil chauffe le lac', 'La vapeur monte', 'Des nuages se forment', 'Il pleut ou il neige', 'Les torrents rejoignent le lac'], why: 'Évaporation, condensation, précipitations, ruissellement.' },
   { from: 2, to: 4, prompt: 'Une chaîne alimentaire des Pyrénées (qui est mangé en premier ?).', steps: ['Herbe', 'Marmotte', 'Aigle royal'], why: 'La marmotte mange l’herbe, et l’aigle peut chasser la marmotte.' },
+  { from: 0, to: 1, prompt: 'La vie d’un papillon.', steps: ['Œuf', 'Chenille', 'Chrysalide', 'Papillon'], why: 'La chenille se transforme en papillon.' },
+  { from: 0, to: 1, prompt: 'La vie d’une poule.', steps: ['Œuf', 'Poussin', 'Jeune poulet', 'Poule'], why: 'Le poussin sort de l’œuf, puis grandit.' },
+  { from: 0, to: 2, prompt: 'Un pommier au fil de l’année, depuis la fin de l’hiver.', steps: ['Bourgeons', 'Fleurs', 'Petits fruits verts', 'Pommes mûres'], why: 'La fleur devient un fruit.' },
+  { from: 1, to: 3, prompt: 'Les âges d’un être humain.', steps: ['Nouveau-né', 'Enfant', 'Adolescent', 'Adulte', 'Personne âgée'], why: 'Le corps change tout au long de la vie.' },
+  { from: 1, to: 4, prompt: 'Du blé au pain.', steps: ['Semer le blé', 'Moissonner', 'Moudre les grains', 'Pétrir la pâte', 'Cuire'], why: 'Le grain devient farine, puis pain.' },
+  { from: 2, to: 4, prompt: 'Une chaîne alimentaire de la mare (en partant de la plante).', steps: ['Algue', 'Têtard', 'Truite', 'Héron'], why: 'Chacun est mangé par le suivant.' },
+  { from: 2, to: 4, prompt: 'La fabrication du miel.', steps: ['L’abeille butine le nectar', 'Elle le rapporte à la ruche', 'Il est déposé dans les alvéoles', 'L’eau s’évapore', 'La cire ferme l’alvéole'], why: 'Le nectar épaissit et devient miel.' },
+  { from: 3, to: 4, prompt: 'Les planètes, de la plus loin à la plus proche du Soleil (à partir de Neptune).', steps: ['Neptune', 'Uranus', 'Saturne', 'Jupiter', 'Mars'], why: 'Ensuite viennent la Terre, Vénus et Mercure.' },
+  { from: 3, to: 4, prompt: 'Les couches de la Terre, de la surface vers le centre.', steps: ['Croûte', 'Manteau', 'Noyau externe', 'Noyau interne'], why: 'Plus on descend, plus il fait chaud.' },
+  { from: 3, to: 4, prompt: 'Le trajet de l’air inspiré.', steps: ['Nez', 'Trachée', 'Bronches', 'Alvéoles', 'Sang'], why: 'Le dioxygène passe dans le sang au niveau des alvéoles.' },
   { from: 3, to: 4, prompt: 'Le trajet des aliments.', steps: ['Bouche', 'Œsophage', 'Estomac', 'Intestin grêle', 'Gros intestin'], why: 'C’est le tube digestif.' },
   { from: 3, to: 4, prompt: 'Les planètes, de la plus proche à la plus loin du Soleil.', steps: ['Mercure', 'Vénus', 'Terre', 'Mars', 'Jupiter'], why: 'Puis viennent Saturne, Uranus et Neptune.' },
 ];

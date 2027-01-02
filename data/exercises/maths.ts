@@ -1,11 +1,34 @@
-import type { Activity, Exercise, GenContext, Visual } from '@/lib/types';
-import { draw, fmt, int, level, nearby, pick, quizExercise, type Bank } from './helpers';
+import { GRADES, type Activity, type Exercise, type GenContext, type Visual } from '@/lib/types';
+import { PROBLEMES_PLUS, type Template } from '@/data/banques/problemes';
+import { draw, fmt, gradeIndex, int, level, nearby, pick, quizExercise, type Bank } from './helpers';
 
 const num = (prompt: string, answer: number, hint: string, explanation: string, visual?: Visual): Exercise => ({
   kind: 'number', id: prompt, prompt, answer: Math.round(answer * 100) / 100, hint, explanation, visual,
 });
 
-export function mentalMath({ grade, difficulty, rng }: GenContext): Exercise {
+/** Calcul à trou, double, moitié ou complément : varie la forme des questions. */
+function variant({ grade, difficulty, rng }: GenContext): Exercise {
+  const max = [[5, 10, 10], [10, 20, 50], [50, 100, 100], [100, 500, 1000], [1000, 5000, 10000]][gradeIndex(grade)][difficulty - 1];
+  const kind = int(rng, 0, 3);
+  if (kind === 0) {
+    const a = int(rng, 1, max - 1);
+    return num(`${a} + ? = ${max}`, max - a, `Compte de ${a} jusqu’à ${max}.`, `${a} + ${max - a} = ${max}`);
+  }
+  if (kind === 1) {
+    const a = int(rng, 1, max);
+    return num(`Quel est le double de ${a} ?`, 2 * a, 'Le double, c’est deux fois le nombre.', `${a} + ${a} = ${2 * a}`);
+  }
+  if (kind === 2) {
+    const a = int(rng, 1, max);
+    return num(`Quelle est la moitié de ${2 * a} ?`, a, 'Partage en deux parts égales.', `${a} + ${a} = ${2 * a}`);
+  }
+  const a = int(rng, 2, max); const b = int(rng, 1, a - 1);
+  return num(`${a} − ? = ${a - b}`, b, `Combien faut-il enlever à ${a} pour obtenir ${a - b} ?`, `${a} − ${b} = ${a - b}`);
+}
+
+export function mentalMath(ctx: GenContext): Exercise {
+  const { grade, difficulty, rng } = ctx;
+  if (rng() < 0.4) return variant(ctx);
   const add = (a: number, b: number) => num(`${fmt(a)} + ${fmt(b)} = ?`, a + b, `Pars de ${fmt(Math.max(a, b))} et avance.`, `${fmt(a)} + ${fmt(b)} = ${fmt(a + b)}`);
   const sub = (a: number, b: number) => num(`${a} − ${b} = ?`, a - b, `Pars de ${a} et recule de ${b}.`, `${a} − ${b} = ${a - b}, car ${a - b} + ${b} = ${a}.`);
   const mul = (a: number, b: number) => num(`${a} × ${b} = ?`, a * b, `C’est ${b} fois le nombre ${a}.`, `${a} × ${b} = ${a * b}`);
@@ -53,6 +76,34 @@ function decompose({ grade, difficulty, rng }: GenContext): Exercise {
   return num(`Complète : ${n} = ${shown}`, parts[hidden], 'Regarde la place de chaque chiffre : unités, dizaines, centaines…', `${n} = ${parts.join(' + ')}`);
 }
 
+/* Formes au CP : question, réponse, deux erreurs, explication. */
+const SHAPE_QUIZ: [string, string, string, string, string][][] = [
+  [
+    ['Quelle forme a une roue ?', 'un rond', 'un carré', 'un triangle', 'Une roue est ronde : elle roule.'],
+    ['Quelle forme a une porte ?', 'un rectangle', 'un rond', 'un triangle', 'Deux grands côtés et deux petits.'],
+    ['Quelle forme a le toit d’une cabane vu de face ?', 'un triangle', 'un rond', 'un carré', 'Il a trois côtés.'],
+    ['Quelle forme n’a aucun coin ?', 'le rond', 'le carré', 'le triangle', 'Le rond est tout lisse.'],
+    ['Quelle forme a une face de dé ?', 'un carré', 'un rond', 'un triangle', 'Quatre côtés égaux.'],
+    ['Quelle forme a une pièce de monnaie ?', 'un rond', 'un rectangle', 'un carré', 'Elle est ronde.'],
+  ],
+  [
+    ['Combien de côtés a un triangle ?', '3', '4', '5', 'Tri : trois.'],
+    ['Combien de côtés a un carré ?', '4', '3', '6', 'Quatre côtés égaux.'],
+    ['Combien de coins a un rectangle ?', '4', '2', '3', 'Un coin à chaque angle.'],
+    ['Quelle forme a trois coins ?', 'le triangle', 'le carré', 'le rond', 'Trois coins, trois côtés.'],
+    ['Quelle forme a quatre côtés égaux ?', 'le carré', 'le triangle', 'le rond', 'Tous les côtés du carré sont égaux.'],
+    ['Quel objet a la forme d’un rectangle ?', 'un livre', 'un ballon', 'une orange', 'Le livre a quatre coins.'],
+  ],
+  [
+    ['Combien de côtés ont deux triangles séparés ?', '6', '5', '3', '3 + 3 = 6.'],
+    ['Quel objet a la forme d’une boule ?', 'un ballon', 'une boîte à chaussures', 'un cahier', 'La boule roule dans tous les sens.'],
+    ['Quel objet a la forme d’un cube ?', 'un dé', 'un crayon', 'une assiette', 'Toutes ses faces sont des carrés.'],
+    ['Deux carrés posés côte à côte forment…', 'un rectangle', 'un rond', 'un triangle', 'La forme devient plus longue que haute.'],
+    ['Combien de côtés ont deux carrés séparés ?', '8', '6', '4', '4 + 4 = 8.'],
+    ['Quelle forme peut-on plier en deux pour obtenir deux rectangles ?', 'un carré', 'un rond', 'un triangle', 'Plié par le milieu, il donne deux rectangles.'],
+  ],
+];
+
 const SHAPES: Record<number, string> = { 3: 'un triangle', 4: 'un carré', 5: 'un pentagone', 6: 'un hexagone' };
 
 export function figures(ctx: GenContext): Exercise {
@@ -60,6 +111,12 @@ export function figures(ctx: GenContext): Exercise {
   const ask = (q: string, a: string, wrong: string[], why: string, hint: string, visual?: Visual, id?: string) =>
     quizExercise(ctx, [q, a, wrong, why], { hint, visual, id });
   if (grade === 'CP') {
+    if (rng() < 0.6) {
+      const cell = SHAPE_QUIZ[difficulty - 1];
+      const fresh = cell.filter(([q]) => !ctx.seen.has(q));
+      const [q, a, w1, w2, why] = pick(rng, fresh.length ? fresh : cell);
+      return ask(q, a, [w1, w2], why, 'Dessine la forme avec ton doigt.');
+    }
     const sides = pick(rng, difficulty === 1 ? [3, 4] : [3, 4, 5, 6]);
     return difficulty < 3
       ? ask('Comment s’appelle cette forme ?', SHAPES[sides], Object.values(SHAPES).filter((s) => s !== SHAPES[sides]).slice(0, 2), `Elle a ${sides} côtés : c’est ${SHAPES[sides]}.`, 'Compte ses côtés.', { type: 'shape', sides }, `shape:${sides}`)
@@ -79,7 +136,7 @@ export function figures(ctx: GenContext): Exercise {
     if (difficulty === 1) return fraction([6, 8, 10]);
     if (difficulty === 2) return perimeter();
     const a = int(rng, 1, 4); const b = int(rng, 5, 8);
-    return ask('Quelle est la plus grande fraction ?', `${b}/9`, [`${a}/9`, `${a - 1}/9`], `Avec le même dénominateur, ${b} parts sont plus que ${a}.`, 'Les parts ont toutes la même taille.');
+    return ask('Quelle est la plus grande fraction ?', `${b}/9`, [`${a}/9`, `${a - 1}/9`], `Avec le même dénominateur, ${b} parts sont plus que ${a}.`, 'Les parts ont toutes la même taille.', undefined, `max:${a}/${b}`);
   }
   if (difficulty === 1) return perimeter();
   if (difficulty === 2) return area();
@@ -89,6 +146,11 @@ export function figures(ctx: GenContext): Exercise {
 
 type Problem = (rng: () => number) => Exercise;
 const p = (text: string, answer: number, hint: string, why: string) => num(text, answer, hint, why);
+
+const fromTemplate = (make: Template): Problem => (rng) => {
+  const [text, answer, why, hint] = make(rng);
+  return p(text, answer, hint, why);
+};
 
 const PROBLEMS: Bank<[string, Problem]> = {
   CP: [
@@ -125,7 +187,14 @@ export const mathsActivities: Activity[] = [
   {
     id: 'problemes', category: 'maths', title: 'Problèmes de montagne', description: 'De petites histoires à résoudre.', mascot: 'ours', rounds: 4,
     generate(ctx) {
-      const [key, make] = draw(PROBLEMS, ctx, (i) => i[0]);
+      const grade = ctx.grade;
+      const all = Object.fromEntries(
+        GRADES.map((g) => [g, [0, 1, 2].map((d) => [
+          ...PROBLEMS[g][d].map(([key, make]) => [key, make] as [string, Problem]),
+          ...PROBLEMES_PLUS[g][d].map((make, i) => [`${g}:${d}:${i}`, fromTemplate(make)] as [string, Problem]),
+        ])]),
+      ) as unknown as Bank<[string, Problem]>;
+      const [key, make] = draw(all, { ...ctx, grade }, (i) => i[0]);
       return { ...make(ctx.rng), id: key };
     },
   },

@@ -1,7 +1,12 @@
+import { merge } from '@/data/banques/format';
+import { GRAMMAIRE } from '@/data/banques/grammaire';
+import { MOTS } from '@/data/banques/mots';
+import { PHRASES } from '@/data/banques/phrases';
+import { RECITS } from '@/data/banques/recits';
 import type { Activity } from '@/lib/types';
 import { draw, quizExercise, scramble, type Bank, type Quiz } from './helpers';
 
-const SENTENCES: Bank<string> = {
+const SENTENCES_BASE: Bank<string> = {
   CP: [
     ['Le chat dort.', 'La marmotte siffle.', 'Papa lit vite.', 'Léo a un vélo.'],
     ['Le loup court vite.', 'Lina voit un isard.', 'Il neige sur le pic.', 'Le bébé ours joue.'],
@@ -30,7 +35,7 @@ const SENTENCES: Bank<string> = {
 };
 
 /* Sons, accords, nature des mots, conjugaison. */
-const GRAMMAR: Bank<Quiz> = {
+const GRAMMAR_BASE: Bank<Quiz> = {
   CP: [
     [
       ['Dans quel mot entends-tu le son « ou » ?', 'loup', ['lune', 'lit'], 'Dans « loup », les lettres o et u chantent ensemble : « ou ».'],
@@ -134,7 +139,7 @@ const GRAMMAR: Bank<Quiz> = {
 };
 
 /* [mot, indice] */
-const WORDS: Bank<[string, string]> = {
+const WORDS_BASE: Bank<[string, string]> = {
   CP: [
     [['LAC', 'De l’eau entourée de terre'], ['OURS', 'Un gros animal poilu'], ['SAC', 'On le porte sur le dos'], ['PIC', 'La pointe d’une montagne']],
     [['LOUP', 'Il hurle à la lune'], ['NEIGE', 'Elle est blanche et froide'], ['FLEUR', 'Elle pousse au printemps'], ['ROUTE', 'Les voitures roulent dessus']],
@@ -165,7 +170,7 @@ const WORDS: Bank<[string, string]> = {
 type Passage = { text: string; questions: [Quiz, Quiz] };
 const P = (text: string, a: Quiz, b: Quiz): Passage => ({ text, questions: [a, b] });
 
-const READING: Bank<Passage> = {
+const READING_BASE: Bank<Passage> = {
   CP: [
     [P('Nino a un chien. Le chien est noir.', ['Qui a un chien ?', 'Nino', ['Lila', 'Papa'], 'La première phrase dit : « Nino a un chien ».'], ['De quelle couleur est le chien ?', 'noir', ['blanc', 'roux'], 'On lit : « Le chien est noir ».'])],
     [P('Lila va au lac. Elle voit un canard. Le canard nage.', ['Où va Lila ?', 'au lac', ['à l’école', 'au lit'], 'Lila va au lac.'], ['Que fait le canard ?', 'il nage', ['il dort', 'il vole'], 'La dernière phrase dit qu’il nage.'])],
@@ -192,6 +197,11 @@ const READING: Bank<Passage> = {
     [P('On croit souvent que le désman des Pyrénées est une grosse souris. Ce petit mammifère discret, muni d’une longue trompe, vit pourtant au bord des torrents et nage fort bien.', ['Que corrige l’auteur ?', 'le désman n’est pas une grosse souris', ['le désman ne sait pas nager', 'le désman est un poisson'], '« On croit souvent… pourtant ».'], ['Où vit le désman ?', 'au bord des torrents', ['au sommet des pics', 'dans les granges'], 'Le texte précise son milieu.'])],
   ],
 };
+
+const SENTENCES = merge(SENTENCES_BASE, PHRASES);
+const GRAMMAR = merge(GRAMMAR_BASE, GRAMMAIRE);
+const WORDS = merge(WORDS_BASE, MOTS);
+const READING = merge(READING_BASE, RECITS);
 
 export const francaisActivities: Activity[] = [
   {
@@ -226,8 +236,8 @@ export const francaisActivities: Activity[] = [
       const flat = Object.fromEntries(
         Object.entries(READING).map(([g, cells]) => [g, cells.map((c) => c.flatMap((p) => p.questions.map((q) => ({ q, text: p.text }))))]),
       ) as unknown as Bank<{ q: Quiz; text: string }>;
-      const { q, text } = draw(flat, ctx, (i) => i.q[0]);
-      return quizExercise(ctx, q, { passage: text, hint: 'La réponse est cachée dans le texte : relis-le doucement.' });
+      const { q, text } = draw(flat, ctx, (i) => `${i.text}|${i.q[0]}`);
+      return quizExercise(ctx, q, { id: `${text}|${q[0]}`, passage: text, hint: 'La réponse est cachée dans le texte : relis-le doucement.' });
     },
   },
 ];
